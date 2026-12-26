@@ -123,7 +123,7 @@ export function StageTimingHUD({ run, step, onTriggerShuffle }: StageTimingHUDPr
         </div>
       </div>
 
-      {/* Time Per Stage Breakdown (21st.dev BreakdownStatCard restyled matte) */}
+      {/* Per-Stage Compute Time Breakdown */}
       <BreakdownStatCard
         label="Total Compute Time"
         period={`${cls.size} items`}

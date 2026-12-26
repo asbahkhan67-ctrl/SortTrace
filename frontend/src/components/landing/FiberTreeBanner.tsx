@@ -19,8 +19,7 @@ const TREE_NODES: BranchNode[] = [
 ];
 
 /**
- * Crisp optical fiber tree canopy inspired by 3D , Tree Visualiztion design2.jpg.
- * Renders sharp strands rising from a single root trunk into clean circular algorithm nodes.
+ * Optical fiber tree canopy rendering branching strands rising into algorithm nodes.
  */
 export function FiberTreeBanner() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -120,7 +119,7 @@ export function FiberTreeBanner() {
         }
       }
 
-      // Crisp circular nodes with subtle outer dashed rings (combining design.jpg + design2.jpg)
+      // Circular nodes with subtle outer dashed rings
       for (let i = 0; i < TREE_NODES.length; i++) {
         const n = TREE_NODES[i];
         const nx = width * n.xFrac;

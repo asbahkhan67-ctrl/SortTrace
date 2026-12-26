@@ -6,12 +6,16 @@ import {
   type ApiUser,
 } from "@/lib/api";
 
-const TOKEN_STORAGE_KEY = "algoverse_token";
+const TOKEN_STORAGE_KEY = "sorttrace_token";
+const LEGACY_TOKEN_STORAGE_KEY = "algoverse_token";
 
 function readStoredToken(): string | null {
   if (typeof window === "undefined") return null;
   try {
-    return window.localStorage.getItem(TOKEN_STORAGE_KEY);
+    return (
+      window.localStorage.getItem(TOKEN_STORAGE_KEY) ??
+      window.localStorage.getItem(LEGACY_TOKEN_STORAGE_KEY)
+    );
   } catch {
     return null;
   }
@@ -22,8 +26,10 @@ function writeStoredToken(token: string | null): void {
   try {
     if (token) {
       window.localStorage.setItem(TOKEN_STORAGE_KEY, token);
+      window.localStorage.removeItem(LEGACY_TOKEN_STORAGE_KEY);
     } else {
       window.localStorage.removeItem(TOKEN_STORAGE_KEY);
+      window.localStorage.removeItem(LEGACY_TOKEN_STORAGE_KEY);
     }
   } catch {
     // Ignore storage quota or private browsing errors cleanly

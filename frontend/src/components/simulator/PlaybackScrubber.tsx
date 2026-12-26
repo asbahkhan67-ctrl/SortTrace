@@ -1,7 +1,12 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play, SkipBack, SkipForward } from "lucide-react";
+import {
+  FilmstripScrubberTrack,
+  formatStepTimecode,
+  operationBadgeMeta,
+} from "@/components/ui/filmstrip-scrubber-track";
 import type { SimulationStep } from "@/engine/types";
 import { useStageTheme } from "@/lib/themePalette";
 import { cn } from "@/lib/utils";
@@ -24,31 +29,6 @@ const SPEED_PRESETS = [
   { label: "Turbo", ms: 55 },
 ] as const;
 
-function tickColor(op: SimulationStep["operation"], isLight: boolean): string {
-  switch (op) {
-    case "swap":
-    case "shuffle_swap":
-    case "heapify_swap":
-    case "merge_write":
-    case "insert_shift":
-      return isLight ? "bg-[#7c58a6]" : "bg-[#9c7ab8]";
-    case "pivot_select":
-    case "heapify_start":
-    case "heap_insert":
-      return isLight ? "bg-[#e09412]" : "bg-[#e6b333]";
-    case "compare":
-    case "pointer_move":
-    case "heapify_compare":
-      return isLight ? "bg-[#c84b31]/80" : "bg-[#d95f43]/80";
-    case "partition_complete":
-    case "heap_detach":
-    case "complete":
-      return isLight ? "bg-[#2563eb]" : "bg-[#5ea4ff]";
-    default:
-      return isLight ? "bg-slate-400" : "bg-slate-600";
-  }
-}
-
 export function PlaybackScrubber({
   steps,
   currentIndex,
@@ -60,10 +40,11 @@ export function PlaybackScrubber({
   compact = false,
 }: PlaybackScrubberProps) {
   const st = useStageTheme();
-  const trackRef = useRef<HTMLDivElement>(null);
   const total = Math.max(1, steps.length);
   const maxIndex = Math.max(0, total - 1);
-  const pct = maxIndex === 0 ? 100 : (currentIndex / maxIndex) * 100;
+  const clampedCurrent = Math.min(Math.max(0, currentIndex), maxIndex);
+  const activeOp = steps[clampedCurrent]?.operation ?? "init";
+  const activeMeta = operationBadgeMeta(activeOp, st.isLight);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -91,73 +72,34 @@ export function PlaybackScrubber({
     return () => window.removeEventListener("keydown", onKey);
   }, [currentIndex, maxIndex, onSeek, onTogglePlay]);
 
-  const scrubFromClientX = (clientX: number) => {
-    const el = trackRef.current;
-    if (!el || maxIndex <= 0) return;
-    const r = el.getBoundingClientRect();
-    const frac = Math.min(1, Math.max(0, (clientX - r.left) / Math.max(1, r.width)));
-    onSeek(Math.round(frac * maxIndex));
-  };
-
-  const sampleCount = Math.min(90, steps.length);
-  const sampledTicks = Array.from({ length: sampleCount }, (_, k) => {
-    const idx = sampleCount <= 1 ? 0 : Math.round((k / (sampleCount - 1)) * maxIndex);
-    return { idx, op: steps[idx]?.operation ?? "init" };
-  });
-
   if (compact) {
     return (
       <div className="flex flex-1 flex-col gap-2">
         <div className="flex items-center gap-3">
-          <span className="shrink-0 font-mono text-[11px] text-slate-400">
-            Step <strong className="text-white tabular-nums">{currentIndex + 1}</strong> /{" "}
-            <span className="tabular-nums">{total}</span>
-          </span>
-
-          <div
-            ref={trackRef}
-            role="slider"
-            tabIndex={0}
-            aria-label="Simulation timeline scrubber"
-            aria-valuemin={1}
-            aria-valuemax={total}
-            aria-valuenow={currentIndex + 1}
-            onPointerDown={(e) => {
-              e.preventDefault();
-              e.currentTarget.setPointerCapture(e.pointerId);
-              scrubFromClientX(e.clientX);
-            }}
-            onPointerMove={(e) => {
-              if (e.buttons === 1) scrubFromClientX(e.clientX);
-            }}
-            className="relative flex h-6 flex-1 cursor-pointer items-end gap-[2px] overflow-hidden rounded-md border border-white/10 bg-[#14161b] px-1.5 py-1 select-none"
-          >
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 left-0 bg-white/[0.04]"
-              style={{ width: `${pct}%` }}
-            />
-            {sampledTicks.map((tick, i) => {
-              const isPast = tick.idx <= currentIndex;
-              return (
-                <span
-                  key={i}
-                  aria-hidden="true"
-                  className={cn(
-                    "h-3.5 flex-1 rounded-[1px] transition-opacity",
-                    tickColor(tick.op, st.isLight),
-                    isPast ? "opacity-95" : "opacity-25"
-                  )}
-                />
-              );
-            })}
-            <div
-              aria-hidden="true"
+          <div className="flex shrink-0 items-center gap-2 font-mono text-[11px] text-slate-400">
+            <span>
+              Step <strong className="text-white tabular-nums">{clampedCurrent + 1}</strong> /{" "}
+              <span className="tabular-nums">{total}</span>
+            </span>
+            <span
               className={cn(
-                "pointer-events-none absolute inset-y-0 w-0.5",
-                st.isLight ? "bg-[#0f172a]" : "bg-[#ebe2be]"
+                "hidden items-center gap-1 rounded border px-1.5 py-0.5 text-[10px] sm:inline-flex",
+                st.isLight
+                  ? "border-slate-300 bg-white/85 text-slate-700"
+                  : "border-white/10 bg-[#121620] text-slate-300"
               )}
-              style={{ left: `calc(${pct}% - 1px)` }}
+            >
+              <span className={cn("h-1.5 w-1.5 rounded-full", activeMeta.dotClass)} />
+              {activeMeta.label}
+            </span>
+          </div>
+
+          <div className="min-w-0 flex-1">
+            <FilmstripScrubberTrack
+              steps={steps}
+              currentIndex={clampedCurrent}
+              onSeek={onSeek}
+              compact
             />
           </div>
         </div>
@@ -233,12 +175,29 @@ export function PlaybackScrubber({
 
   return (
     <div className="glass-panel space-y-3 rounded-xl p-4">
-      <div className="space-y-1.5">
-        <div className="flex items-center justify-between font-mono text-[11px]">
-          <span className="text-slate-400">
-            Step <strong className="text-white tabular-nums">{currentIndex + 1}</strong> of{" "}
-            <span className="tabular-nums">{total}</span>
-          </span>
+      <div className="space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+          <div className="flex items-center gap-2.5 text-slate-400">
+            <span>
+              Step <strong className="text-white tabular-nums">{clampedCurrent + 1}</strong> of{" "}
+              <span className="tabular-nums">{total}</span>
+            </span>
+
+            <span
+              className={cn(
+                "inline-flex items-center gap-1.5 rounded border px-2 py-0.5 text-[10px] tabular-nums",
+                st.isLight
+                  ? "border-slate-300 bg-white/85 text-slate-700"
+                  : "border-white/10 bg-[#121620] text-slate-300"
+              )}
+            >
+              <span className={cn("h-1.5 w-1.5 rounded-full", activeMeta.dotClass)} />
+              <span>{formatStepTimecode(clampedCurrent)}</span>
+              <span className="opacity-45">·</span>
+              <span className={st.sortedTextClass}>{activeMeta.label}</span>
+            </span>
+          </div>
+
           <span className="text-slate-500">
             Keys: <kbd className="rounded border border-white/12 px-1 text-[10px] text-slate-300">Space</kbd>{" "}
             <kbd className="rounded border border-white/12 px-1 text-[10px] text-slate-300">←</kbd>{" "}
@@ -246,67 +205,11 @@ export function PlaybackScrubber({
           </span>
         </div>
 
-        <div
-          ref={trackRef}
-          role="slider"
-          tabIndex={0}
-          aria-label="Simulation timeline scrubber"
-          aria-valuemin={1}
-          aria-valuemax={total}
-          aria-valuenow={currentIndex + 1}
-          onPointerDown={(e) => {
-            e.preventDefault();
-            e.currentTarget.setPointerCapture(e.pointerId);
-            scrubFromClientX(e.clientX);
-          }}
-          onPointerMove={(e) => {
-            if (e.buttons === 1) scrubFromClientX(e.clientX);
-          }}
-          className="relative flex h-9 w-full cursor-pointer items-end gap-[2px] overflow-hidden rounded-lg border border-white/10 bg-[#14161b] px-1.5 py-1.5 select-none"
-        >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 bg-white/[0.04]"
-            style={{ width: `${pct}%` }}
-          />
-
-          {sampledTicks.map((tick, i) => {
-            const isPast = tick.idx <= currentIndex;
-            const heightClass =
-              tick.op === "swap" ||
-              tick.op === "shuffle_swap" ||
-              tick.op === "heapify_swap" ||
-              tick.op === "merge_write" ||
-              tick.op === "insert_shift"
-                ? "h-5"
-                : tick.op === "partition_complete" || tick.op === "heap_detach" || tick.op === "complete"
-                ? "h-6"
-                : tick.op === "pivot_select" || tick.op === "heapify_start" || tick.op === "heap_insert"
-                ? "h-4"
-                : "h-2.5";
-            return (
-              <span
-                key={i}
-                aria-hidden="true"
-                className={cn(
-                  "flex-1 rounded-[1px] transition-opacity",
-                  heightClass,
-                  tickColor(tick.op, st.isLight),
-                  isPast ? "opacity-95" : "opacity-25"
-                )}
-              />
-            );
-          })}
-
-          <div
-            aria-hidden="true"
-            className={cn(
-              "pointer-events-none absolute inset-y-0 w-0.5",
-              st.isLight ? "bg-[#0f172a]" : "bg-[#ebe2be]"
-            )}
-            style={{ left: `calc(${pct}% - 1px)` }}
-          />
-        </div>
+        <FilmstripScrubberTrack
+          steps={steps}
+          currentIndex={clampedCurrent}
+          onSeek={onSeek}
+        />
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">

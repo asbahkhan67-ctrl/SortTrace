@@ -40,9 +40,7 @@ const HUD_LABELS = [
 ];
 
 /**
- * Razor-sharp symmetric fiber-optic telemetry canopy inspired directly by Live hero_1.mp4.
- * Renders 130+ crisp mathematical spline filaments fanning from a central origin into floating
- * algorithm HUD cards with live data packets and smooth pointer parallax.
+ * Symmetric fiber-optic telemetry canopy rendering spline filaments and floating metric badges.
  */
 export function HeroFiberCanopy3D({ className }: HeroFiberCanopy3DProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -129,7 +127,7 @@ export function HeroFiberCanopy3D({ className }: HeroFiberCanopy3DProps) {
       px += (targetPx - px) * 0.06;
       py += (targetPy - py) * 0.06;
 
-      // Studio pitch-to-midnight-navy vertical gradient matching Live hero_1.mp4
+      // Vertical pitch-to-midnight-navy studio backdrop gradient
       const bg = ctx.createLinearGradient(0, 0, 0, height);
       bg.addColorStop(0, "#020408");
       bg.addColorStop(0.58, "#040b16");
@@ -164,7 +162,7 @@ export function HeroFiberCanopy3D({ className }: HeroFiberCanopy3DProps) {
         const endX = originX + f.side * width * f.spreadX + px * 26 * f.depth + driftX;
         const endY = height * f.targetY + py * 14 * f.depth + driftY;
 
-        // Graceful symmetric upward cup curve matching Live hero_1.mp4
+        // Symmetric upward cubic Bezier arc
         const cp1x = originX + f.side * width * f.spreadX * 0.48;
         const cp1y = originY + 4;
         const cp2x = endX - f.side * width * 0.025;

@@ -39,9 +39,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="relative flex min-h-screen flex-col">
       {!isAuthPage && (
         <FloatingGlassNavbar
-          brandName="AlgoVerse"
+          brandName="SortTrace"
           brandHref="/"
-          brandIcon={<BrandCubeLogo className="h-4 w-4" />}
+          brandIcon={<BrandCubeLogo className="h-7 w-7" />}
           navItems={NAV_ITEMS}
           activeHref={pathname}
           secondaryLabel="Log in"

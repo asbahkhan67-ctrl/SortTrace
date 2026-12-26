@@ -1,4 +1,4 @@
-"""AlgoVerse FastAPI application entry point and REST API routes."""
+"""SortTrace FastAPI application entry point and REST API routes."""
 
 from __future__ import annotations
 
@@ -41,7 +41,7 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(
-    title="AlgoVerse API",
+    title="SortTrace API",
     version="1.0.0",
     lifespan=lifespan,
 )
@@ -183,7 +183,7 @@ def _delete_owned_record(
 
 @app.get("/api/health")
 def health_check() -> dict[str, str]:
-    return {"status": "ok", "service": "algoverse-api"}
+    return {"status": "ok", "service": "sorttrace-api"}
 
 
 # ---------------------------------------------------------------------------

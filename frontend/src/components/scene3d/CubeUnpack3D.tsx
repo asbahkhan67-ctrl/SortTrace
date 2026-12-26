@@ -15,8 +15,7 @@ interface CubeTarget {
 
 const CUBE_COUNT = 6;
 
-// Subtle edge rim accents inspired by First page Tree unpack example.mp4
-// Kept refined on matte carbon-obsidian faces (never shiny chrome)
+// Subtle edge rim accents on matte dark-carbon cube faces
 const EDGE_ACCENTS = [
   "#5ea4ff", // crisp ice cobalt blue
   "#818cf8", // soft indigo
@@ -37,7 +36,7 @@ function buildUnpackTargets(): Record<UnpackStage, CubeTarget[]> {
     { pos: [0.62, -0.56, 0.36], rot: [-0.22, -0.42, -0.1], rimColor: EDGE_ACCENTS[5] },
   ];
 
-  // Stage 1: Clean unpacked left & right partition columns (directly echoing First page Tree unpack example.mp4 0:04)
+  // Stage 1: Unpacked left & right partition columns
   const stage1: CubeTarget[] = [
     { pos: [-1.12, 1.15, 0], rot: [0.15, 0.45, 0], rimColor: EDGE_ACCENTS[0] },
     { pos: [-1.12, 0.0, 0], rot: [0.15, 0.45, 0], rimColor: EDGE_ACCENTS[1] },
@@ -47,7 +46,7 @@ function buildUnpackTargets(): Record<UnpackStage, CubeTarget[]> {
     { pos: [1.12, -1.15, 0], rot: [0.15, -0.45, 0], rimColor: EDGE_ACCENTS[5] },
   ];
 
-  // Stage 2: Symmetric hexagonal orbit ring (directly echoing 0:05–0:07)
+  // Stage 2: Symmetric hexagonal orbit ring
   const stage2: CubeTarget[] = Array.from({ length: CUBE_COUNT }, (_, i) => {
     const angle = (i / CUBE_COUNT) * Math.PI * 2 + Math.PI / 6;
     const radius = 1.48;
@@ -164,8 +163,7 @@ function UnpackCubesAssembly({ stage }: { stage: UnpackStage }) {
 }
 
 /**
- * Pure pitch-black precision cube unpack sculpture inspired by First page Tree unpack example.mp4.
- * Uses matte dark-carbon geometry with crisp edge rim highlights (no metallic chrome, no neon blur).
+ * Matte dark-carbon 3D cube unpack sculpture illustrating input, partition, recursion, and sorted order.
  */
 export function CubeUnpack3D({ stage }: { stage: UnpackStage }) {
   return (

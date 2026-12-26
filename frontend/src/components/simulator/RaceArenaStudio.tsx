@@ -1151,7 +1151,7 @@ export function RaceArenaStudio() {
             {(benchmarkOffline || (hydrated && !backendOnline && !benchmarkResult)) && (
               <div className="rounded-lg border border-white/10 bg-[#12151d] px-3.5 py-2.5 font-mono text-xs text-slate-300">
                 Backend API (:8000) is not running — start both servers with{" "}
-                <code className={st.sortedTextClass}>.\Start-AlgoVerse.bat</code> or{" "}
+                <code className={st.sortedTextClass}>.\Start-SortTrace.bat</code> or{" "}
                 <code className="text-[#ebe2be]">uvicorn app.main:app --port 8000</code>{" "}
                 to run 100k benchmarks.
               </div>

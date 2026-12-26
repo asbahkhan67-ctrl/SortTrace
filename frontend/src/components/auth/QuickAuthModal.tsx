@@ -16,8 +16,7 @@ interface QuickAuthModalProps {
 }
 
 /**
- * Compact in-simulator quick login modal inspired by login design2.jpg:
- * crisp dark obsidian card framed by sharp electric-blue geometric vector arcs.
+ * Compact in-simulator quick sign-in modal with clean architectural styling.
  */
 export function QuickAuthModal({ open, onClose }: QuickAuthModalProps) {
   const setSession = useAuthStore((s) => s.setSession);

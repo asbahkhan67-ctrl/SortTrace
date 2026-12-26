@@ -60,8 +60,7 @@ const STAGES: Array<{
 ];
 
 /**
- * Pure pitch-black "How It Works" showcase featuring the matte CubeUnpack3D sculpture
- * inspired directly by First page Tree unpack example.mp4.
+ * Four-stage visual sorting pipeline paired with the interactive CubeUnpack3D sculpture.
  */
 export function HowItWorksPipelineSection() {
   const [stage, setStage] = useState<UnpackStage>(0);

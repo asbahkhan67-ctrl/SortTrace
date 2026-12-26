@@ -22,8 +22,7 @@ const ComplexityHourglass3D = dynamic(
 const SAMPLE_SIZES = [16, 64, 512, 4096] as const;
 
 /**
- * Pure pitch-black Time Complexity Showcase inspired directly by Time complexity 1.jpg:
- * sharp studio-lit glass hourglass with cobalt-indigo sand grains flanked by thin display copy.
+ * Time Complexity showcase pairing the interactive 3D hourglass with live operation counts.
  */
 export function TimeComplexityHourglassSection() {
   const [mode, setMode] = useState<ComplexityMode>("nlogn");
@@ -49,7 +48,7 @@ export function TimeComplexityHourglassSection() {
           </span>
         </div>
 
-        {/* Exact symmetrical flanking layout inspired by Time complexity 1.jpg */}
+        {/* Symmetrical flanking layout around the 3D hourglass */}
         <div className="relative grid grid-cols-1 items-center gap-4 md:grid-cols-12">
           <div className="text-center md:col-span-4 md:text-right">
             <h2 className="font-display text-3xl font-light tracking-tight text-white sm:text-5xl">

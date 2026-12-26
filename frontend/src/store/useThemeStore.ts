@@ -4,7 +4,8 @@ import { create } from "zustand";
 
 export type ThemeMode = "dark" | "light";
 
-export const THEME_STORAGE_KEY = "algoverse_theme";
+export const THEME_STORAGE_KEY = "sorttrace_theme";
+const LEGACY_THEME_STORAGE_KEY = "algoverse_theme";
 
 interface ThemeState {
   theme: ThemeMode;
@@ -49,7 +50,9 @@ export const useThemeStore = create<ThemeState>((set, get) => ({
       ? "light"
       : "dark";
     try {
-      const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
+      const stored =
+        window.localStorage.getItem(THEME_STORAGE_KEY) ??
+        window.localStorage.getItem(LEGACY_THEME_STORAGE_KEY);
       if (stored === "light" || stored === "dark") {
         resolved = stored;
       }

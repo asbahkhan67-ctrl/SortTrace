@@ -64,8 +64,7 @@ export const HEAP_INSERT_MIN_CODE = [
 ];
 
 /**
- * Presets grounded directly in Dr. A. Sattar's Heap Sort PDF (Pages 18 & 33)
- * plus your clean visual tree reference (design3.jpg).
+ * Curated Heap Sort demonstration datasets covering balanced, reversed, and large heaps.
  */
 export const HEAPSORT_PRESETS: DatasetPreset[] = [
   {

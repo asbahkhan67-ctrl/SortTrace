@@ -1,1 +1,1 @@
-"""AlgoVerse FastAPI backend package."""
+"""SortTrace FastAPI backend package."""

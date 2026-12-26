@@ -68,7 +68,7 @@ function selectPivotIndex(
   if (strategy === "middle") return (p0 + r0) >> 1;
   if (strategy === "random") return p0 + Math.floor(rng() * (r0 - p0 + 1));
 
-  // Median-of-three (PDF Page 4e)
+  // Median-of-three pivot selection
   const mid = (p0 + r0) >> 1;
   const a = arr[p0];
   const b = arr[mid];
@@ -222,8 +222,7 @@ function measureRealQuickSortUs(
 }
 
 /**
- * Generates full instrumented Quick Sort / Hoare Partitioning step trace matching
- * Dr. A. Sattar's PDF Pages 13, 15, and 17 line-for-line.
+ * Generates a full instrumented Quick Sort / Hoare or Lomuto partitioning step trace.
  */
 export function generateQuickSortTrace(options: {
   input: DataItem[];
@@ -951,7 +950,7 @@ export function generateQuickSortTrace(options: {
 }
 
 /**
- * Runs an unthrottled empirical growth curve sweep (n = 16 .. 1024) matching Quick Sort PDF Page 34.
+ * Runs an unthrottled empirical growth curve sweep (n = 16 .. 1024).
  */
 export function runQuickSortScalingSweep(
   pivotStrategy: PivotStrategy,

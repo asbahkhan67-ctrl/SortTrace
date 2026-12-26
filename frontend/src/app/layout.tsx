@@ -21,12 +21,12 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500", "600", "700"],
 });
 
-const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("algoverse_theme");if(t==="light"){var r=document.documentElement;r.classList.remove("dark");r.classList.add("light");r.dataset.theme="light";r.style.colorScheme="light";}}catch(e){}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("sorttrace_theme")||localStorage.getItem("algoverse_theme");if(t==="light"){var r=document.documentElement;r.classList.remove("dark");r.classList.add("light");r.dataset.theme="light";r.style.colorScheme="light";}}catch(e){}})();`;
 
 export const metadata: Metadata = {
-  title: "AlgoVerse 3D — Precision Algorithm Visualization & Complexity Lab",
+  title: "SortTrace — Interactive Sorting Algorithm Visualizer & Complexity Lab",
   description:
-    "Interactive 3D visualizations of Quick Sort (Hoare Partitioning), Binary Heap Sort, Merge Sort, Insertion Sort, and real-time stage & complexity profiling.",
+    "Interactive step-by-step visualizer and complexity lab for Quick Sort (Hoare & Lomuto), Binary Heap Sort, Merge Sort, Insertion Sort, and multi-algorithm benchmarking.",
 };
 
 export default function RootLayout({

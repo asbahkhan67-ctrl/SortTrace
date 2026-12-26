@@ -1,8 +1,3 @@
-// Pulled from 21st.dev (Day 2 — Pull 3)
-// Component: Breakdown Stat Card (id: 44847)
-// URL: https://21st.dev/@dhxwhy/components/breakdown-stat-card
-// Dependencies: lucide-react
-
 "use client";
 
 import * as React from "react";

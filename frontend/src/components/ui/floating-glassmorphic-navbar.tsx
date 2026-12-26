@@ -8,9 +8,6 @@ import { LogOut, Moon, Sun, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { ThemeMode } from "@/store/useThemeStore";
 
-// Adapted from 21st.dev Day 1 Pull 1 (id: 45733)
-// https://21st.dev/@themeocean/components/floating-glassmorphic-navbar-with-morphing-pill-indicator
-
 export interface NavItem {
   label: string;
   href: string;
@@ -255,17 +252,23 @@ export function FloatingGlassNavbar({
             href={brandHref}
             className="flex cursor-pointer items-center gap-2.5 rounded-full py-1 pl-1.5 pr-3 font-display text-sm font-semibold tracking-tight text-foreground outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <span
-              className={cn(
-                "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border",
-                isLight
-                  ? "border-slate-900/12 bg-slate-900 text-white"
-                  : "border-white/12 bg-[#141820] text-slate-200"
-              )}
-              data-keep-white="true"
-            >
-              {brandIcon ?? <span aria-hidden="true">{brandName.charAt(0).toUpperCase()}</span>}
-            </span>
+            {brandIcon ? (
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center">
+                {brandIcon}
+              </span>
+            ) : (
+              <span
+                className={cn(
+                  "flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border",
+                  isLight
+                    ? "border-slate-900/12 bg-slate-900 text-white"
+                    : "border-white/12 bg-[#141820] text-slate-200"
+                )}
+                data-keep-white="true"
+              >
+                <span aria-hidden="true">{brandName.charAt(0).toUpperCase()}</span>
+              </span>
+            )}
             <span>{brandName}</span>
           </Link>
 

@@ -237,7 +237,7 @@ export function QuickSortStudio() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `algoverse-${mode}-n${items.length}.csv`;
+    a.download = `sorttrace-${mode}-n${items.length}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };

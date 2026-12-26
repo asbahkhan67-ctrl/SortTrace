@@ -19,8 +19,8 @@ function multisetSignature(arr: DataItem[]): string {
     .join("|");
 }
 
-describe("Quick Sort & Hoare Partitioning Engine (Dr. A. Sattar PDF Verification)", () => {
-  it("satisfies Hoare partition invariant on Slide 7 sample [34, 61, 30, 65, 33, 59, 18, 10, 15, 45]", () => {
+describe("Quick Sort & Hoare Partitioning Engine", () => {
+  it("satisfies Hoare partition invariant on classic 10-key sample [34, 61, 30, 65, 33, 59, 18, 10, 15, 45]", () => {
     const sample = [34, 61, 30, 65, 33, 59, 18, 10, 15, 45];
     const run = generateQuickSortTrace({
       input: sample,
@@ -31,7 +31,7 @@ describe("Quick Sort & Hoare Partitioning Engine (Dr. A. Sattar PDF Verification
 
     const lastStep = run.steps[run.steps.length - 1];
     const q = lastStep.highlights.pointers?.q;
-    expect(q).toBe(5); // Matches Quick Sort PDF Page 11 (left partition A[1..5], right partition A[6..10])
+    expect(q).toBe(5); // Left partition A[1..5], right partition A[6..10]
     expect(multisetSignature(run.finalArray)).toBe(multisetSignature(sample));
 
     // Verify all keys in A[1..q] <= 34 <= all keys in A[q+1..n]
@@ -46,8 +46,8 @@ describe("Quick Sort & Hoare Partitioning Engine (Dr. A. Sattar PDF Verification
     const schemes: PartitionScheme[] = ["hoare", "lomuto"];
     const edgeArrays: number[][] = [
       [34, 61, 30, 65, 33, 59, 18, 10, 15, 45],
-      [10, 20, 30, 40, 50, 60, 70, 80, 90], // Presorted (PDF Page 21)
-      [90, 80, 70, 60, 50, 40, 30, 20, 10], // Reverse sorted (PDF Page 24)
+      [10, 20, 30, 40, 50, 60, 70, 80, 90], // Presorted
+      [90, 80, 70, 60, 50, 40, 30, 20, 10], // Reverse sorted
       [7, 7, 7, 7, 7, 7],                   // All equal duplicates
       [42],                                 // Single element
       [5, 1],                               // Two elements
@@ -78,7 +78,7 @@ describe("Quick Sort & Hoare Partitioning Engine (Dr. A. Sattar PDF Verification
     }
   });
 
-  it("sorts Strings (PDF Page 15/17 names) and Decimals accurately", () => {
+  it("sorts Strings and Decimals accurately", () => {
     const names = ["Baqi", "Tariq", "Pervaiz", "Asif", "Rizwana", "Naveed", "Khwaja", "Hamilton", "Ali"];
     const strRun = generateQuickSortTrace({
       input: names,

@@ -173,7 +173,7 @@ export interface HeapRunResult {
   initialArray: DataItem[];
   finalArray: DataItem[];
   size: number;
-  /** Closed-form formulas from Dr. A. Sattar Heap Sort PDF Pages 35–40 */
+  /** Analytical closed-form operation counts for Heap Sort stages */
   closedFormBuildOps: number;
   closedFormFixMaxOps: number;
   closedFormTotalWorstOps: number;

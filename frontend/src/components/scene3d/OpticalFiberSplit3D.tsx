@@ -23,8 +23,7 @@ interface Strand {
 }
 
 /**
- * Razor-sharp vertical optical fiber bundle directly inspired by SomeWhere_1.mp4.
- * Engineered for crystal-clear pinpoint tips and zero muddy bokeh or metallic glare.
+ * Vertical optical fiber strand canvas with smooth S-curve motion and pinpoint tip nodes.
  */
 export function OpticalFiberSplit3D({
   className,
@@ -50,7 +49,7 @@ export function OpticalFiberSplit3D({
     const STRAND_COUNT = 86;
     const strands: Strand[] = Array.from({ length: STRAND_COUNT }, (_, idx) => {
       const t = idx / (STRAND_COUNT - 1);
-      // Clustered S-curve fiber bundle centered slightly left-to-right like SomeWhere_1.mp4
+      // Clustered S-curve fiber bundle centered slightly right of midline
       const spread = (t - 0.5) * 0.72 + (rand() - 0.5) * 0.08;
       return {
         xBase: 0.52 + spread,

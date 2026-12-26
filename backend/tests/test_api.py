@@ -1,4 +1,4 @@
-"""End-to-end API tests for the AlgoVerse FastAPI + SQLite backend."""
+"""End-to-end API tests for the SortTrace FastAPI + SQLite backend."""
 
 from __future__ import annotations
 
@@ -23,9 +23,9 @@ from app.parsers import classify_sequence, count_inversions
 
 @pytest.fixture()
 def client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> TestClient:
-    db_file = tmp_path / "test_algoverse.db"
-    monkeypatch.setenv("ALGOVERSE_DB_PATH", str(db_file))
-    monkeypatch.setenv("ALGOVERSE_SECRET_KEY", "test-secret-key")
+    db_file = tmp_path / "test_sorttrace.db"
+    monkeypatch.setenv("SORTTRACE_DB_PATH", str(db_file))
+    monkeypatch.setenv("SORTTRACE_SECRET_KEY", "test-secret-key")
     with TestClient(app) as test_client:
         yield test_client
 
@@ -43,7 +43,7 @@ def _signup_and_token(client: TestClient, name: str, email: str, password: str =
 def test_health_check(client: TestClient) -> None:
     resp = client.get("/api/health")
     assert resp.status_code == 200
-    assert resp.json() == {"status": "ok", "service": "algoverse-api"}
+    assert resp.json() == {"status": "ok", "service": "sorttrace-api"}
 
 
 def test_auth_signup_login_me_and_errors(client: TestClient) -> None:

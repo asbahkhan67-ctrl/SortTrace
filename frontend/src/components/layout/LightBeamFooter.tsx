@@ -2,8 +2,7 @@ import Link from "next/link";
 import { BrandCubeLogo } from "@/components/ui/BrandCubeLogo";
 
 /**
- * Midnight architectural footer with crisp diagonal optical light shaft & giant wordmark
- * inspired by 21st.dev Light Beam Footer (id: 35251).
+ * Architectural footer with simulator navigation and large brand wordmark.
  */
 export function LightBeamFooter() {
   return (
@@ -14,11 +13,11 @@ export function LightBeamFooter() {
             <div className="flex items-center gap-2.5">
               <BrandCubeLogo className="h-7 w-7" />
               <span className="font-display text-lg font-semibold tracking-tight text-white">
-                AlgoVerse
+                SortTrace
               </span>
             </div>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-400">
-              Interactive Algorithm Visualizer &amp; Complexity Lab for Quick Sort, Binary Heap Sort, Merge Sort, and Insertion Sort.
+              Interactive Sorting Algorithm Visualizer &amp; Complexity Lab for Quick Sort, Binary Heap Sort, Merge Sort, and Insertion Sort.
             </p>
           </div>
 
@@ -33,6 +32,16 @@ export function LightBeamFooter() {
               <li>
                 <Link href="/simulator/heapsort" className="transition-colors hover:text-white">
                   Binary Heap Sort
+                </Link>
+              </li>
+              <li>
+                <Link href="/simulator/mergesort" className="transition-colors hover:text-white">
+                  Merge Sort Studio
+                </Link>
+              </li>
+              <li>
+                <Link href="/simulator/insertionsort" className="transition-colors hover:text-white">
+                  Insertion Sort Studio
                 </Link>
               </li>
               <li>
@@ -65,19 +74,19 @@ export function LightBeamFooter() {
           </div>
         </div>
 
-        {/* Crisp quiet architectural wordmark */}
+        {/* Quiet architectural wordmark */}
         <div className="relative mt-8 overflow-hidden select-none">
           <p
             aria-hidden="true"
             className="footer-wordmark bg-gradient-to-b from-white/18 via-white/8 to-transparent bg-clip-text text-center font-display text-[13vw] font-bold leading-none tracking-[-0.05em] text-transparent sm:text-[104px] lg:text-[140px]"
           >
-            ALGOVERSE
+            SORTTRACE
           </p>
         </div>
 
         <div className="mt-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-slate-500">
-          <span>© 2026 AlgoVerse · Analysis of Algorithms Lab</span>
-          <span>Quick Sort · Heap Sort · Time Complexity</span>
+          <span>© 2026 SortTrace · Sorting Visualizer &amp; Complexity Lab</span>
+          <span>Quick Sort · Heap Sort · Merge Sort · Insertion Sort</span>
         </div>
       </div>
     </footer>

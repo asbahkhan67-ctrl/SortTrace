@@ -148,7 +148,7 @@ export function SavedRunsHistoryList({
 
       {offline ? (
         <p className="rounded-lg border border-white/10 bg-[#11151d] px-3 py-2 font-mono text-[11px] text-slate-400">
-          Backend (:8000) is offline — run <code className="text-slate-200">.\start-algoverse.ps1</code> to save and view run history.
+          Backend (:8000) is offline — run <code className="text-slate-200">.\start-sorttrace.ps1</code> to save and view run history.
         </p>
       ) : error ? (
         <p role="alert" className="text-xs text-[#f19b85]">

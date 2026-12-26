@@ -12,7 +12,7 @@ export function HeroSection() {
       data-preserve-dark="true"
       className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden bg-[#020408] pt-24 pb-24"
     >
-      {/* Razor-sharp fiber-optic canopy backdrop (Live hero_1.mp4 inspired) */}
+      {/* Interactive fiber-optic telemetry canopy backdrop */}
       <div className="absolute inset-0">
         <HeroFiberCanopy3D />
       </div>

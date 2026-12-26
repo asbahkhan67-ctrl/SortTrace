@@ -18,14 +18,18 @@ from .database import get_connection
 
 _PBKDF2_ITERATIONS = 120_000
 _DEFAULT_TOKEN_TTL_SECONDS = 7 * 24 * 3600
-_DEFAULT_SECRET_KEY = "algoverse-dev-secret-key-change-in-production"
+_DEFAULT_SECRET_KEY = "sorttrace-dev-secret-key-change-in-production"
 
 _bearer_scheme = HTTPBearer(auto_error=False)
 
 
 def _get_secret_key() -> bytes:
-    """Return the active HMAC signing secret from ALGOVERSE_SECRET_KEY."""
-    secret = os.environ.get("ALGOVERSE_SECRET_KEY") or _DEFAULT_SECRET_KEY
+    """Return the active HMAC signing secret from SORTTRACE_SECRET_KEY."""
+    secret = (
+        os.environ.get("SORTTRACE_SECRET_KEY")
+        or os.environ.get("ALGOVERSE_SECRET_KEY")
+        or _DEFAULT_SECRET_KEY
+    )
     return secret.encode("utf-8")
 
 

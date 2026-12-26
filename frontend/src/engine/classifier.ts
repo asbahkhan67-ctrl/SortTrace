@@ -90,8 +90,7 @@ export function countInversions(items: DataItem[], dataType: DataValueType): num
 }
 
 /**
- * Classifies input structure and computes Dr. A. Sattar's exact closed-form Quick Sort formulas
- * (Quick Sort PDF Pages 19–34).
+ * Classifies input structure and computes closed-form Quick Sort complexity bounds.
  */
 export function classifyInput(
   items: DataItem[],

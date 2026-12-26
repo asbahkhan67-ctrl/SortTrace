@@ -1,4 +1,4 @@
-"""SQLite persistence helpers and schema initialization for AlgoVerse."""
+"""SQLite persistence helpers and schema initialization for SortTrace."""
 
 from __future__ import annotations
 
@@ -8,12 +8,12 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
 
-_DEFAULT_DB_PATH = Path(__file__).resolve().parent.parent / "algoverse.db"
+_DEFAULT_DB_PATH = Path(__file__).resolve().parent.parent / "sorttrace.db"
 
 
 def get_db_path() -> Path:
-    """Resolve the active SQLite database path dynamically from ALGOVERSE_DB_PATH."""
-    raw = os.environ.get("ALGOVERSE_DB_PATH")
+    """Resolve the active SQLite database path dynamically from SORTTRACE_DB_PATH."""
+    raw = os.environ.get("SORTTRACE_DB_PATH") or os.environ.get("ALGOVERSE_DB_PATH")
     path = Path(raw) if raw else _DEFAULT_DB_PATH
     path.parent.mkdir(parents=True, exist_ok=True)
     return path

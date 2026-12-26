@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Starts both the AlgoVerse FastAPI backend (port 8000) and Next.js frontend (port 3000).
+    Starts both the SortTrace FastAPI backend (port 8000) and Next.js frontend (port 3000).
 #>
 param(
     [switch]$OpenBrowser
@@ -78,7 +78,7 @@ if (-not (Test-Path $VenvPython)) {
         throw "Python 3.10+ was not found on PATH. Install Python from https://www.python.org/downloads/ and try again."
     }
 
-    Write-Host "[AlgoVerse] Creating Python virtual environment in backend\.venv..." -ForegroundColor Cyan
+    Write-Host "[SortTrace] Creating Python virtual environment in backend\.venv..." -ForegroundColor Cyan
     Push-Location $BackendDir
     try {
         & $PythonCmd.Source @PythonArgsPrefix -m venv .venv
@@ -96,7 +96,7 @@ if (-not (Test-Path $VenvPython)) {
 }
 
 if (-not (Test-Path (Join-Path $FrontendDir "node_modules"))) {
-    Write-Host "[AlgoVerse] Installing frontend packages in frontend\node_modules..." -ForegroundColor Cyan
+    Write-Host "[SortTrace] Installing frontend packages in frontend\node_modules..." -ForegroundColor Cyan
     Push-Location $FrontendDir
     try {
         & $NpmExe install
@@ -112,7 +112,7 @@ if (-not (Test-Path (Join-Path $FrontendDir "node_modules"))) {
 $StartedProcs = @()
 
 if (-not (Test-LocalPort 8000)) {
-    Write-Host "[AlgoVerse] Starting FastAPI backend on http://localhost:8000 ..." -ForegroundColor Cyan
+    Write-Host "[SortTrace] Starting FastAPI backend on http://localhost:8000 ..." -ForegroundColor Cyan
     $BackendProc = Start-Process `
         -FilePath $VenvPython `
         -ArgumentList "-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", "8000" `
@@ -122,7 +122,7 @@ if (-not (Test-LocalPort 8000)) {
     $StartedProcs += $BackendProc
 }
 else {
-    Write-Host "[AlgoVerse] Backend is already running on http://localhost:8000 ." -ForegroundColor Yellow
+    Write-Host "[SortTrace] Backend is already running on http://localhost:8000 ." -ForegroundColor Yellow
 }
 
 if (-not (Test-LocalPort 3000)) {
@@ -131,7 +131,7 @@ if (-not (Test-LocalPort 3000)) {
         Remove-Item -Path $NextDevLock -Force -ErrorAction SilentlyContinue
     }
 
-    Write-Host "[AlgoVerse] Starting Next.js frontend on http://localhost:3000 ..." -ForegroundColor Cyan
+    Write-Host "[SortTrace] Starting Next.js frontend on http://localhost:3000 ..." -ForegroundColor Cyan
     $FrontendProc = Start-Process `
         -FilePath $NpmExe `
         -ArgumentList "run", "dev", "--", "--port", "3000" `
@@ -141,7 +141,7 @@ if (-not (Test-LocalPort 3000)) {
     $StartedProcs += $FrontendProc
 }
 else {
-    Write-Host "[AlgoVerse] Frontend is already running on http://localhost:3000 ." -ForegroundColor Yellow
+    Write-Host "[SortTrace] Frontend is already running on http://localhost:3000 ." -ForegroundColor Yellow
 }
 
 Write-Host ""
@@ -153,16 +153,16 @@ Write-Host ""
 if ($StartedProcs.Count -eq 0) {
     if ($OpenBrowser) {
         Start-Process "http://localhost:3000"
-        Write-Host "[AlgoVerse] Both servers are already running. Opened http://localhost:3000 in your browser." -ForegroundColor Cyan
+        Write-Host "[SortTrace] Both servers are already running. Opened http://localhost:3000 in your browser." -ForegroundColor Cyan
     }
     return
 }
 
 if (-not $OpenBrowser) {
-    Write-Host "[AlgoVerse] Services running. Press Ctrl+C to stop both servers." -ForegroundColor Cyan
+    Write-Host "[SortTrace] Services running. Press Ctrl+C to stop both servers." -ForegroundColor Cyan
 }
 else {
-    Write-Host "[AlgoVerse] Waiting for http://localhost:3000 to respond before opening your browser..." -ForegroundColor Cyan
+    Write-Host "[SortTrace] Waiting for http://localhost:3000 to respond before opening your browser..." -ForegroundColor Cyan
 }
 
 $BrowserOpened = $false
@@ -186,7 +186,7 @@ try {
             $httpUp = Test-HttpReady -Url "http://localhost:3000"
             if ($httpUp -or ($elapsedSec -ge 25 -and (Test-LocalPort 3000))) {
                 Start-Process "http://localhost:3000"
-                Write-Host "[AlgoVerse] Opened http://localhost:3000 in your browser. Keep this window open while using the app; press Ctrl+C to stop both servers." -ForegroundColor Cyan
+                Write-Host "[SortTrace] Opened http://localhost:3000 in your browser. Keep this window open while using the app; press Ctrl+C to stop both servers." -ForegroundColor Cyan
                 $BrowserOpened = $true
             }
         }
@@ -195,7 +195,7 @@ try {
     }
 }
 finally {
-    Write-Host "`n[AlgoVerse] Shutting down services..." -ForegroundColor Yellow
+    Write-Host "`n[SortTrace] Shutting down services..." -ForegroundColor Yellow
     foreach ($Proc in $StartedProcs) {
         if ($null -ne $Proc -and -not $Proc.HasExited) {
             try {
@@ -206,5 +206,5 @@ finally {
             }
         }
     }
-    Write-Host "[AlgoVerse] Stopped." -ForegroundColor Gray
+    Write-Host "[SortTrace] Stopped." -ForegroundColor Gray
 }

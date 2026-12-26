@@ -158,7 +158,7 @@ async function requestJson<T>(
   } catch {
     if (timer) clearTimeout(timer);
     throw new ApiError(
-      `AlgoVerse backend is unreachable at ${API_BASE_URL}.`,
+      `SortTrace backend is unreachable at ${API_BASE_URL}.`,
       0,
       true
     );

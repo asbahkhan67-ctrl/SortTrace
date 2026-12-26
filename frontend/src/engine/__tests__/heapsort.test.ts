@@ -24,12 +24,12 @@ function multiset(arr: DataItem[]): string {
     .join("|");
 }
 
-describe("Binary Heap Sort Engine (Dr. A. Sattar Heap Sort PDF Verification)", () => {
-  it("builds a valid Max-Heap with root 25 on Textbook Slide 18 array and sorts ascending", () => {
-    const slide18 = [7, 20, 10, 18, 11, 15, 14, 25, 12, 9, 16];
+describe("Binary Heap Sort Engine", () => {
+  it("builds a valid Max-Heap with root 25 on classic 11-key sample and sorts ascending", () => {
+    const sample = [7, 20, 10, 18, 11, 15, 14, 25, 12, 9, 16];
 
     const buildRun = generateHeapSortTrace({
-      input: slide18,
+      input: sample,
       dataType: "integer",
       order: "max",
       mode: "build-heap",
@@ -37,23 +37,23 @@ describe("Binary Heap Sort Engine (Dr. A. Sattar Heap Sort PDF Verification)", (
 
     expect(isValidHeap(buildRun.finalArray, "max", "integer")).toBe(true);
     expect(buildRun.finalArray[0]).toBe(25);
-    expect(multiset(buildRun.finalArray)).toBe(multiset(slide18));
+    expect(multiset(buildRun.finalArray)).toBe(multiset(sample));
 
     const sortRun = generateHeapSortTrace({
-      input: slide18,
+      input: sample,
       dataType: "integer",
       order: "max",
       mode: "heapsort",
     });
 
     expect(isOrdered(sortRun.finalArray, "integer", "max")).toBe(true);
-    expect(multiset(sortRun.finalArray)).toBe(multiset(slide18));
+    expect(multiset(sortRun.finalArray)).toBe(multiset(sample));
     expect(sortRun.stageTimings.length).toBe(3);
     expect(sortRun.totalRealComputeUs).toBeGreaterThan(0);
 
     for (const step of sortRun.steps) {
-      expect(step.arraySnapshot.length).toBe(slide18.length);
-      expect(multiset(step.arraySnapshot)).toBe(multiset(slide18));
+      expect(step.arraySnapshot.length).toBe(sample.length);
+      expect(multiset(step.arraySnapshot)).toBe(multiset(sample));
     }
   });
 

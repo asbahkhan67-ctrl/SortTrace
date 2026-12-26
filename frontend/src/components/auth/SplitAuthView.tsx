@@ -29,11 +29,7 @@ interface SplitAuthViewProps {
 }
 
 /**
- * Full-page Split Authentication Portal synthesizing:
- * - login design3.jpg (rounded obsidian split-screen frame)
- * - Login design1.jpg (crisp 1px bordered inputs, isometric cube mark, Google + GitHub OAuth)
- * - Live Login1.mp4 (clean inline Sign In | Join tab switch — zero chrome blobs)
- * - SomeWhere_1.mp4 (razor-sharp vertical electric cobalt optical fibers on the left panel)
+ * Split-screen authentication view with live optical fiber visualization and inline Sign In / Join toggle.
  */
 export function SplitAuthView({ initialMode }: SplitAuthViewProps) {
   const router = useRouter();
@@ -80,7 +76,7 @@ export function SplitAuthView({ initialMode }: SplitAuthViewProps) {
       setSession(response.token, response.user);
       setStatusMessage(
         isSignup
-          ? `Welcome, ${response.user.name} — opening your AlgoVerse workspace...`
+          ? `Welcome, ${response.user.name} — opening your SortTrace workspace...`
           : `Signed in as ${response.user.name} — opening workspace...`
       );
       redirectTimerRef.current = window.setTimeout(() => {
@@ -118,7 +114,7 @@ export function SplitAuthView({ initialMode }: SplitAuthViewProps) {
             className="glass-subtle inline-flex cursor-pointer items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-blue-400/45 hover:text-white"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            Back to AlgoVerse
+            Back to SortTrace
           </Link>
 
           <button
@@ -157,7 +153,7 @@ export function SplitAuthView({ initialMode }: SplitAuthViewProps) {
               <div className="flex items-center gap-2.5">
                 <BrandCubeLogo className="h-7 w-7" />
                 <span className="font-display text-base font-semibold tracking-tight text-white">
-                  AlgoVerse
+                  SortTrace
                 </span>
               </div>
             </div>
@@ -195,10 +191,10 @@ export function SplitAuthView({ initialMode }: SplitAuthViewProps) {
             </div>
           </div>
 
-          {/* RIGHT FORM PANEL: Crisp Obsidian Precision Form (Login design1 + design3 + inline toggle) */}
+          {/* Form panel */}
           <div className="flex flex-col justify-center bg-[#090c12] p-7 sm:p-9 md:col-span-6 lg:p-12">
             <div className="mx-auto w-full max-w-[380px]">
-              {/* Wireframe 3D Cube Emblem + Inline Sign In | Join Tab Toggle */}
+              {/* Brand mark + inline Sign In | Join tab toggle */}
               <div className="mb-7 flex flex-col items-center text-center">
                 <BrandCubeLogo className="mb-4 h-11 w-11" />
 
@@ -253,12 +249,12 @@ export function SplitAuthView({ initialMode }: SplitAuthViewProps) {
 
                 <p className="mt-3 text-xs text-slate-400">
                   {isSignup
-                    ? "Create your AlgoVerse workspace to persist custom datasets and traces."
+                    ? "Create your SortTrace workspace to persist custom datasets and traces."
                     : "Welcome back. Enter your credentials to resume your lab."}
                 </p>
               </div>
 
-              {/* OAuth Row (Google + GitHub inspired by Login design1 & design3) */}
+              {/* OAuth providers */}
               <div className="grid grid-cols-2 gap-3">
                 <button
                   type="button"

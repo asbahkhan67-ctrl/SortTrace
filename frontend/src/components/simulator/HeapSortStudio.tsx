@@ -58,7 +58,7 @@ export function HeapSortStudio() {
   const [showHistory, setShowHistory] = useState(false);
   const [runActionError, setRunActionError] = useState<string | null>(null);
 
-  // Live Insert Key state (PDF Page 33 interactive Insert Key + Bubble-Up)
+  // Live Insert Key state for interactive bubble-up tracing
   const [insertInput, setInsertInput] = useState("");
   const [pendingInsert, setPendingInsert] = useState<{ base: DataItem[]; key: DataItem } | null>(null);
 
@@ -218,7 +218,7 @@ export function HeapSortStudio() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `algoverse-heapsort-${order}-n${items.length}.csv`;
+    a.download = `sorttrace-heapsort-${order}-n${items.length}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -385,7 +385,7 @@ export function HeapSortStudio() {
           </div>
         )}
 
-        {/* Scenario Strip + Live Insert Key (PDF Page 33) + Edit/Upload Drawer */}
+        {/* Scenario Strip + Live Insert Key + Edit/Upload Drawer */}
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="mr-1 font-mono text-[11px] text-slate-500">Examples:</span>
@@ -411,7 +411,7 @@ export function HeapSortStudio() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {/* Live Insert Key with Bubble-Up animation (PDF Page 33 signature!) */}
+            {/* Live Insert Key with Bubble-Up animation */}
             <form onSubmit={handleLiveInsertKey} className="flex items-center gap-1.5">
               <input
                 type="text"

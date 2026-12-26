@@ -25,7 +25,7 @@ function createHourglassParticles() {
     return (seed - 1) / 2147483646;
   };
 
-  // Rich crystalline cobalt-indigo granular sand palette matching Time complexity 1.jpg
+  // Cobalt-indigo granular sand palette
   const palette = [
     new THREE.Color("#2e2a8a"),
     new THREE.Color("#3b37b5"),
@@ -115,7 +115,7 @@ void main() {
   float fresnel = pow(1.0 - ndotv, 2.8);
   float innerRim = pow(1.0 - ndotv, 7.5);
 
-  // Two opposing softbox studio strip highlights on left and right edges (like Time complexity 1.jpg)
+  // Opposing studio rim highlights on left and right glass edges
   vec3 L1 = normalize(vec3(-0.85, 0.35, 0.45));
   vec3 L2 = normalize(vec3(0.85, -0.22, 0.48));
   float spec1 = pow(max(dot(reflect(-L1, N), V), 0.0), 42.0);

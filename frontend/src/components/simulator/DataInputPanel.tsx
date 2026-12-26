@@ -1,18 +1,20 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   BookmarkPlus,
   Check,
-  FileSpreadsheet,
   Loader2,
   Plus,
   RotateCcw,
   Shuffle,
   Trash2,
-  Upload,
   X,
 } from "lucide-react";
+import {
+  FileUploadDropzone,
+  type DropzoneFileRecord,
+} from "@/components/ui/file-upload-dropzone";
 import { coerceItems, detectDataType } from "@/engine/classifier";
 import { extractColumnItems, parseUploadedText, type ParsedUploadResult } from "@/engine/fileParser";
 import { generateSyntheticDataset, QUICKSORT_PRESETS, type DatasetPreset, type DistributionKind } from "@/engine/presets";
@@ -58,7 +60,7 @@ export function DataInputPanel({
   const [bulkText, setBulkText] = useState(() => items.join(", "));
   const [genSize, setGenSize] = useState(12);
   const [genDist, setGenDist] = useState<DistributionKind>("random");
-  const [dragOver, setDragOver] = useState(false);
+  const [recentUploads, setRecentUploads] = useState<DropzoneFileRecord[]>([]);
   const [uploadPreview, setUploadPreview] = useState<
     ParsedUploadResult | ServerParsedUploadResult | null
   >(null);
@@ -72,7 +74,6 @@ export function DataInputPanel({
   const [savingList, setSavingList] = useState(false);
   const [saveMessage, setSaveMessage] = useState<string | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     let active = true;
@@ -152,6 +153,37 @@ export function DataInputPanel({
 
   const handleFile = async (file: File) => {
     setUploadError(null);
+    const maxBytes = 10 * 1024 * 1024;
+    const recordId = `up-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+
+    if (file.size > maxBytes) {
+      setRecentUploads((prev) => [
+        {
+          id: recordId,
+          name: file.name,
+          size: file.size,
+          progress: 0,
+          status: "error",
+          detail: "File exceeds 10 MB upload limit",
+        },
+        ...prev.slice(0, 4),
+      ]);
+      setUploadError("File exceeds the 10 MB limit.");
+      return;
+    }
+
+    setRecentUploads((prev) => [
+      {
+        id: recordId,
+        name: file.name,
+        size: file.size,
+        progress: 45,
+        status: "uploading",
+        detail: "Parsing items...",
+      },
+      ...prev.slice(0, 4),
+    ]);
+
     const isXlsx = file.name.toLowerCase().endsWith(".xlsx");
     try {
       let parsed: ParsedUploadResult | ServerParsedUploadResult;
@@ -167,28 +199,67 @@ export function DataInputPanel({
       if (parsed.columns.length === 1) {
         const extracted = extractColumnItems(parsed.columns[0]);
         if (extracted.items.length === 0) {
+          setRecentUploads((prev) =>
+            prev.map((r) =>
+              r.id === recordId
+                ? { ...r, progress: 100, status: "error", detail: "No sortable values found" }
+                : r
+            )
+          );
           setUploadError("No sortable values found in this file.");
           return;
         }
         const sliced = extracted.items.slice(0, 120);
+        setRecentUploads((prev) =>
+          prev.map((r) =>
+            r.id === recordId
+              ? {
+                  ...r,
+                  progress: 100,
+                  status: "done",
+                  detail: `Loaded ${sliced.length} ${extracted.dataType} items`,
+                }
+              : r
+          )
+        );
         onChangeData(sliced, extracted.dataType);
         setBulkText(sliced.join(", "));
         setUploadPreview(null);
         onClose?.();
       } else {
+        setRecentUploads((prev) =>
+          prev.map((r) =>
+            r.id === recordId
+              ? {
+                  ...r,
+                  progress: 100,
+                  status: "done",
+                  detail: `${parsed.columns.length} columns found · pick one below`,
+                }
+              : r
+          )
+        );
         setUploadPreview(parsed);
       }
     } catch (err) {
+      const msg =
+        err instanceof ApiError && err.offline
+          ? "Excel (.xlsx) parsing requires the SortTrace backend (:8000). Start the API server or upload a .csv, .json, or .txt file."
+          : err instanceof Error
+          ? err.message
+          : "Could not read this file.";
+
       if (err instanceof ApiError && err.offline) {
         setServerReachable(false);
-        setUploadError(
-          "Excel (.xlsx) parsing requires the AlgoVerse backend (:8000). Start the API server or upload a .csv, .json, or .txt file."
-        );
-      } else {
-        setUploadError(
-          err instanceof Error ? err.message : "Could not read this file."
-        );
       }
+      setRecentUploads((prev) =>
+        prev.map((r) =>
+          r.id === recordId
+            ? { ...r, progress: 100, status: "error", detail: msg }
+            : r
+        )
+      );
+      setUploadError(msg);
     } finally {
       setParsingFile(false);
     }
@@ -419,64 +490,17 @@ export function DataInputPanel({
         </div>
       )}
 
-      {/* TAB 2: Drag & Drop File Upload */}
+      {/* File upload dropzone */}
       {tab === "file" && (
         <div className="space-y-3">
-          <div
-            onDragOver={(e) => {
-              e.preventDefault();
-              setDragOver(true);
-            }}
-            onDragLeave={() => setDragOver(false)}
-            onDrop={(e) => {
-              e.preventDefault();
-              setDragOver(false);
-              const file = e.dataTransfer.files?.[0];
-              if (file) void handleFile(file);
-            }}
-            className={cn(
-              "flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed px-6 py-7 text-center transition-colors",
-              dragOver ? "border-[#ebe2be] bg-[#171b24]" : "border-white/16 bg-[#11151d]"
-            )}
-          >
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept=".csv,.tsv,.json,.txt,.xlsx"
-              className="hidden"
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                if (file) void handleFile(file);
-                e.target.value = "";
-              }}
-            />
-            <FileSpreadsheet className="h-5 w-5 text-slate-400" />
-            <p className="text-xs text-slate-300">
-              Drag and drop a <span className="font-mono text-white">.csv</span>,{" "}
-              <span className="font-mono text-white">.tsv</span>,{" "}
-              <span className="font-mono text-white">.json</span>,{" "}
-              <span className="font-mono text-white">.txt</span>, or{" "}
-              <span className="font-mono text-white">.xlsx</span> file here
-            </p>
-            <button
-              type="button"
-              disabled={parsingFile}
-              onClick={() => fileInputRef.current?.click()}
-              className="mt-1 inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg bg-[#ebe2be] px-4 text-xs font-semibold text-[#14161b] hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              {parsingFile ? (
-                <>
-                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                  Parsing Workbook...
-                </>
-              ) : (
-                <>
-                  <Upload className="h-3.5 w-3.5" />
-                  Browse Computer
-                </>
-              )}
-            </button>
-          </div>
+          <FileUploadDropzone
+            uploadedFiles={recentUploads}
+            onFileSelected={handleFile}
+            onRemoveFile={(id) =>
+              setRecentUploads((prev) => prev.filter((item) => item.id !== id))
+            }
+            busy={parsingFile}
+          />
 
           {uploadPreview && (
             <div className="rounded-lg border border-white/12 bg-[#141821] p-3">

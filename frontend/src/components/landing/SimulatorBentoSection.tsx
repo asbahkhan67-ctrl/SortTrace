@@ -80,8 +80,7 @@ const SIMULATORS = [
 ];
 
 /**
- * Calm, matte simulator hub paired with the optical fiber tree banner (design2.jpg).
- * Zero shiny WebGL glare, zero neon glow borders, crisp 1px architectural cards.
+ * Simulator hub paired with the branching optical fiber tree banner.
  */
 export function SimulatorBentoSection() {
   return (
@@ -104,7 +103,7 @@ export function SimulatorBentoSection() {
           </p>
         </div>
 
-        {/* Crisp optical fiber tree visual branching into the lab modules (design2.jpg) */}
+        {/* Branching optical fiber tree visual into the simulator modules */}
         <FiberTreeBanner />
 
         {/* Quiet, matte flat-bordered simulator cards (no shine, no glare, no neon) */}
